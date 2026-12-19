@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ResearchMate - AI-assisted scientific research workspace">
+    <title>ResearchMate | Research Workspace</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">R</div>
+            <div>
+                <h2>ResearchMate</h2>
+                <span>Research workspace</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <button class="nav-item active" id="libraryNav">
+            <span>▤</span> My Library
+        </button>
+
+        <button class="nav-item" id="uploadNav">
+            <span>＋</span> Add Paper
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="version-label">OPEN SOURCE EDITION</div>
+            <div class="version">ResearchMate v1.0.0</div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / Library</div>
+                <h1>Research Library</h1>
+            </div>
+
+            <button class="primary-btn" id="uploadButton">
+                ＋ Upload paper
+            </button>
+        </header>
+
+        <section class="welcome-panel">
+            <div>
+                <div class="eyebrow">YOUR RESEARCH, ORGANIZED</div>
+                <h2>Welcome to your research workspace.</h2>
+                <p>
+                    Organize scientific papers, extract insights,
+                    and build your research knowledge base.
+                </p>
+            </div>
+            <div class="welcome-symbol">✦</div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon purple">▤</div>
+                <div class="stat-label">Total papers</div>
+                <div class="stat-number" id="totalPapers">0</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">⌕</div>
+                <div class="stat-label">Research words</div>
+                <div class="stat-number" id="totalWords">0</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✦</div>
+                <div class="stat-label">AI summaries</div>
+                <div class="stat-number" id="totalSummaries">0</div>
+            </div>
+        </section>
+
+        <section class="library-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Your papers</h2>
+                    <p>Manage and explore your research collection.</p>
+                </div>
+            </div>
+
+            <div class="search-row">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search papers, authors or content..."
+                    >
+                </div>
+                <button class="secondary-btn" id="refreshButton">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div id="statusMessage" class="status-message"></div>
+
+            <div id="paperList" class="paper-grid">
+                <div class="empty-state">
+                    <div class="empty-icon">▤</div>
+                    <h3>Your library is waiting</h3>
+                    <p>Upload your first scientific paper to get started.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            ResearchMate · Open-source research workspace
+            <span>Built for researchers, by researchers.</span>
+        </footer>
+
+    </main>
+</div>
+
+<!-- Upload dialog -->
+<div class="modal-overlay" id="uploadModal">
+    <div class="modal">
+        <button class="close-btn" data-close="uploadModal">×</button>
+        <div class="modal-icon">↑</div>
+        <h2>Upload research paper</h2>
+        <p>Choose a PDF document to add to your library.</p>
+
+        <label class="upload-area" for="pdfInput">
+            <div class="upload-symbol">⇧</div>
+            <strong>Click to select a PDF</strong>
+            <span>Maximum file size: 20 MB</span>
+            <input type="file" id="pdfInput" accept=".pdf,application/pdf">
+        </label>
+
+        <div id="uploadFileName"></div>
+        <button class="primary-btn full-btn" id="submitUpload">
+            Upload paper
+        </button>
+    </div>
+</div>
+
+<!-- Paper detail dialog -->
+<div class="modal-overlay" id="detailModal">
+    <div class="modal detail-modal">
+        <button class="close-btn" data-close="detailModal">×</button>
+
+        <div class="eyebrow">RESEARCH PAPER</div>
+        <h2 id="detailTitle">Paper title</h2>
+        <div class="detail-meta" id="detailMeta"></div>
+
+        <div class="detail-actions">
+            <button class="primary-btn" id="summarizeButton">
+                ✦ Generate summary
+            </button>
+            <button class="secondary-btn" id="citationButton">
+                Copy citation
+            </button>
+        </div>
+
+        <h3>AI-assisted summary</h3>
+        <div class="summary-box" id="summaryContent">
+            Select Generate summary to analyze this paper.
+        </div>
+
+        <h3>Research notes</h3>
+        <textarea id="notesInput" placeholder="Write your research observations, findings and ideas..."></textarea>
+        <button class="primary-btn full-btn" id="saveNotesButton">
+            Save notes
+        </button>
+
+        <h3>Extracted text preview</h3>
+        <div class="text-preview" id="textPreview"></div>
+
+        <button class="danger-btn" id="deleteButton">Delete paper</button>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
